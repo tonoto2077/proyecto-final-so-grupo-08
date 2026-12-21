@@ -42,12 +42,15 @@ bash ~/Scripts/limpieza_sistema.sh</div><div class="shots"><figure><a href="../e
 ~/Scripts/revisar_directorio.sh /ruta/falsa
 # Directorio inexistente · código 2
 # La validación de lectura devuelve código 3 si falla.</div><div class="shots"><figure><a href="../evidencias/sprint2/06-script-consola-validaciones.png"><img src="../evidencias/sprint2/06-script-consola-validaciones.png" alt="Pruebas del script de consola y códigos de salida"></a><figcaption>Pruebas funcionales: directorio válido, argumento ausente y directorio inexistente.</figcaption></figure></div></section>
-<section class="card" id="p7"><span class="status pending">Parcial</span><h2>07 · Administración de procesos</h2><p>Se incorporaron evidencias de consulta de procesos con <code>ps</code> y monitoreo en tiempo real con <code>top</code>. Durante las pruebas se identificaron estados R, S y T. Se capturó un proceso en estado Z (zombi): PID 1993, padre 1992. El punto sigue parcial hasta verificar las demás operaciones solicitadas (kill, nice y renice).</p><div class="cmd">ps aux
+<section class="card" id="p7"><span class="status">Completado</span><h2>07 · Administración de procesos</h2><p>Se documentaron la consulta con ps, el monitoreo con top y los estados R, S, T y Z. El proceso zombi fue PID 1993, padre 1992. Se creó sleep con nice 5 (PID 2072), se ajustó su prioridad con renice y se observó NI 18 en la salida; finalmente se terminó con kill y se esperó con wait.</p><div class="cmd">ps aux
 top
-nice -n 10 sleep 300 &
-renice -n 10 -p PID
-kill PID
-ps -o pid,ni,stat,cmd</div><div class="shots"><figure><a href="../evidencias/sprint2/07-procesos.png"><img src="../evidencias/sprint2/07-procesos.png" alt="Comandos y estados de procesos"></a><figcaption>Administración de procesos.</figcaption></figure><figure><a href="../evidencias/sprint2/08-top.png"><img src="../evidencias/sprint2/08-top.png" alt="Monitor top"></a><figcaption>Monitoreo con top.</figcaption></figure><figure><a href="../evidencias/sprint2/07-proceso-zombi.png"><img src="../evidencias/sprint2/07-proceso-zombi.png" alt="Proceso python3 en estado Z"></a><figcaption>Proceso zombi en AlmaLinux: PID 1993, padre 1992, estado Z.</figcaption></figure></div></section>
+nice -n 5 sleep 300 &amp;
+p=$!
+ps -o pid,ni,stat,comm -p $p
+renice -n 10 -p $p
+ps -o pid,ni,stat,comm -p $p
+kill $p
+wait $p</div><div class="shots"><figure><a href="../evidencias/sprint2/07-procesos.png"><img src="../evidencias/sprint2/07-procesos.png" alt="Comandos y estados de procesos"></a><figcaption>Administración de procesos.</figcaption></figure><figure><a href="../evidencias/sprint2/08-top.png"><img src="../evidencias/sprint2/08-top.png" alt="Monitor top"></a><figcaption>Monitoreo con top.</figcaption></figure><figure><a href="../evidencias/sprint2/07-proceso-zombi.png"><img src="../evidencias/sprint2/07-proceso-zombi.png" alt="Proceso python3 en estado Z"></a><figcaption>Proceso zombi en AlmaLinux: PID 1993, padre 1992, estado Z.</figcaption></figure><figure><a href="../evidencias/sprint2/Captura%20de%20pantalla%20(131).png"><img src="../evidencias/sprint2/Captura%20de%20pantalla%20(131).png" alt="nice, renice y kill en AlmaLinux"></a><figcaption>Prioridad inicial 5, prioridad posterior 18 y terminación del proceso 2072.</figcaption></figure></div></section>
 <section class="card" id="p8"><span class="status failed">No completado</span><h2>08 · Docker Engine y hello-world</h2><p>Docker Engine no quedó instalado ni disponible como servicio: <code>systemctl</code> respondió que <code>docker.service</code> no existe. En AlmaLinux sí se verificó Podman 6.1.4 y se ejecutó <code>podman run hello-world</code> con éxito, pero esto demuestra Podman, no Docker Engine.</p><div class="cmd">rpm -qa | grep -i docker
 # docker-buildx-plugin
 # docker-compose-plugin
