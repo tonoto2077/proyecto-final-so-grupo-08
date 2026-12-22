@@ -1,33 +1,89 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sprint 3 | Grupo 08</title><style>body{font:16px/1.6 system-ui;max-width:900px;margin:2rem auto;padding:0 1rem;color:#202938}img{max-width:100%}pre{background:#eee;padding:1rem;overflow:auto}a{color:#1759a4}</style></head><body>
-<nav><a href="index.html">Sprint 1 / Inicio</a> · <a href="sprint2.html">Sprint 2</a></nav>
-<h1>Sprint 3: Docker y Kubernetes</h1><p>Grupo 08 · AlmaLinux 10.3 · Debian como imagen base.</p>
-<h2>1. Construcción de la imagen</h2><p>Procedimiento adaptado: se utilizó el gestor apt de Debian dentro del Dockerfile para instalar Git, curl, Nano y GCC, y se creó el usuario sin privilegios estudiante. El archivo está en la raíz del repositorio.</p>
-<pre>docker build -t so-grupo08:1.0 .
-date; docker images</pre>
-<figure><a href="Captura%20de%20pantalla%20(137).png"><img src="Captura%20de%20pantalla%20(137).png" alt="Evidencia de imagen Docker"></a><figcaption>Listado de imágenes Docker.</figcaption></figure>
-<p><a href="Dockerfile">Consultar Dockerfile</a> · <a href="README.md">README de la imagen Docker</a></p>
-<h2>2. Contenedor</h2><p>Se inició un contenedor interactivo con el usuario estudiante definido en la imagen. Se comprobó su identidad con whoami e id.</p><pre>docker run -it --name contenedor08 so-grupo08:1.0
-date; whoami; id</pre><figure><a href="Captura%20de%20pantalla%20(138).png"><img src="Captura%20de%20pantalla%20(138).png" alt="Comprobación del usuario del contenedor"></a><figcaption>Identidad del usuario dentro del contenedor.</figcaption></figure>
-<p>Se desconectó la terminal interactiva sin detener el contenedor mediante Ctrl+P, Ctrl+Q. Se consultó su estado desde AlmaLinux.</p><pre>date; docker ps</pre><figure><a href="Captura%20de%20pantalla%20(139).png"><img src="Captura%20de%20pantalla%20(139).png" alt="Listado de contenedores activos"></a><figcaption>Comprobación de contenedores activos.</figcaption></figure>
-<p>Se consultaron los registros y la configuración del contenedor.</p><pre>docker logs contenedor08
-docker inspect contenedor08</pre><figure><a href="Captura%20de%20pantalla%20(140).png"><img src="Captura%20de%20pantalla%20(140).png" alt="Inspección del contenedor"></a><figcaption>Inspección del contenedor.</figcaption></figure>
-<p>Se detuvo el contenedor para comprobar su ciclo de vida.</p><pre>docker stop contenedor08</pre><figure><a href="Captura%20de%20pantalla%20(141).png"><img src="Captura%20de%20pantalla%20(141).png" alt="Detención del contenedor Docker"></a><figcaption>Detención del contenedor contenedor08.</figcaption></figure>
-<h2>3. Docker Hub</h2><p>Se publicó la imagen en Docker Hub y se verificó su descarga desde el registro remoto.</p><pre>docker tag so-grupo08:1.0 tonoto2077/so-grupo08:1.0
-docker push tonoto2077/so-grupo08:1.0
-docker pull tonoto2077/so-grupo08:1.0</pre><p>Resultado de la descarga: imagen actualizada y digest SHA-256 confirmado.</p><figure><a href="Captura%20de%20pantalla%20(142).png"><img src="Captura%20de%20pantalla%20(142).png" alt="Publicación y descarga de imagen en Docker Hub"></a><figcaption>Publicación y comprobación de la imagen en Docker Hub.</figcaption></figure>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Evidencias y documentación del Sprint 3 de Sistemas Operativos, Grupo 08.">
+<title>Sprint 3 · Sistemas Operativos · Grupo 08</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121b2e;--muted:#aab8ce;--text:#edf3ff;--accent:#7dd3fc;--line:#293750;--ok:#86efac;--warn:#fcd34d;--bad:#fca5a5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1a3150 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}
+a{color:var(--accent)}.wrap{max-width:1120px;margin:auto;padding:28px 22px 70px}header{padding:38px 0 30px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;margin:12px 0;letter-spacing:-.04em}h2{font-size:1.5rem;margin:0 0 12px}h3{font-size:1.05rem;margin:18px 0 6px}.lead,.muted{color:var(--muted)}.lead{max-width:780px;font-size:1.06rem}.meta,.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.82rem;color:#d1def1}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;margin-top:26px}nav{position:sticky;top:16px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}nav a{display:block;text-decoration:none;padding:6px 0;color:#cbd8eb;font-size:.9rem}nav a:hover{color:var(--accent)}main{min-width:0}.card{background:linear-gradient(145deg,#141f35,#101827);border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:15px}.status{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.75rem;font-weight:750;background:#123323;color:var(--ok);margin-bottom:8px}.status.pending{background:#342b15;color:var(--warn)}.status.partial{background:#3b2020;color:var(--bad)}.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}.shot{margin:0;background:#0a1220;border:1px solid var(--line);border-radius:11px;overflow:hidden}.shot img{display:block;width:100%;height:auto;background:#080d16}.shot figcaption{padding:9px 11px;color:var(--muted);font-size:.85rem}.shot a{text-decoration:none}.cmd{background:#080e19;border:1px solid var(--line);border-radius:9px;padding:12px;overflow:auto;color:#cde5ff;font-family:ui-monospace,monospace;font-size:.88rem;white-space:pre-wrap}.note{border-left:3px solid var(--accent);padding:11px 14px;background:#0d1b2c;color:#d0dced;margin-top:13px}.checklist li{margin:7px 0}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static}.shots{grid-template-columns:1fr}.wrap{padding-inline:15px}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<div class="eyebrow">Universidad del Valle · Tecnología en Desarrollo de Software</div>
+<h1>Sprint 3<span style="color:var(--accent)">.</span></h1>
+<p class="lead">Construcción de una imagen Docker propia, administración del ciclo de vida de contenedores, publicación en Docker Hub y despliegue con Kubernetes mediante Minikube.</p>
+<div class="meta"><span class="pill">Periodo 2026-2</span><span class="pill">Grupo 08 · Trabajo individual</span><span class="pill">AlmaLinux 10.3</span><span class="pill">Debian 12 · Bookworm</span></div>
+<div class="links"><a href="./index.html">Sprint 1</a><a href="./sprint2/">Sprint 2</a><a href="https://github.com/tonoto2077/proyecto-final-so-grupo-08">Repositorio ↗</a></div>
+</header>
+<div class="layout">
+<nav><strong>Contenido</strong><a href="#resumen">Resumen y estado</a><a href="#dockerfile">01 · Dockerfile</a><a href="#contenedor">02 · Contenedor</a><a href="#hub">03 · Docker Hub</a><a href="#kubernetes">04 · Kubernetes</a><a href="#entrega">05 · Pendientes</a></nav>
+<main>
+<section class="card" id="resumen"><h2>Resumen y estado de la práctica</h2><p>Se construyó la imagen <code>so-grupo08:1.0</code> desde la imagen base asignada al grupo, <code>debian:bookworm-slim</code>. Se instalaron Git, curl, Nano y GCC con <code>apt</code>, y se creó el usuario normal <code>estudiante</code>. La imagen se publicó en Docker Hub como <code>tonoto2077/so-grupo08:1.0</code>.</p><p>En Kubernetes se instaló Minikube, se inició el clúster con Docker como controlador, se creó un Deployment de dos réplicas y se escaló a cuatro. El clúster está detenido actualmente para liberar recursos del computador.</p><div class="note">Esta página distingue las pruebas realizadas de las demostraciones que todavía faltan. No se marcan como completados los comandos o evidencias que aún no se han ejecutado o capturado.</div></section>
 
-<h2>4. Kubernetes con Minikube</h2><p>El manifiesto de Kubernetes está disponible en el repositorio: <a href="deployment.yaml">deployment.yaml</a>. Define un Deployment con dos réplicas de la imagen pública del grupo.</p>
-<p>Se instaló Minikube en AlmaLinux y se inició un clúster local utilizando Docker como controlador. Se verificó que el nodo minikube estuviera en estado Ready.</p>
-<pre>minikube start --driver=docker --cpus=2 --memory=2048
-minikube kubectl -- get nodes</pre>
-<p>Se creó un Deployment con la imagen publicada en Docker Hub y dos réplicas iniciales. Como el proceso predeterminado de la imagen finaliza, se ajustó el comando del contenedor para mantenerlo activo durante la demostración.</p>
-<pre>minikube kubectl -- create deployment so-grupo08 --image=tonoto2077/so-grupo08:1.0 --replicas=2
+<section class="card" id="dockerfile"><span class="status">Realizado</span><h2>01 · Dockerfile y construcción de imagen</h2><p>Se adaptó el procedimiento a Debian usando el gestor <code>apt</code>. Cada instrucción del Dockerfile tiene un comentario explicativo. El archivo está disponible en la raíz del repositorio.</p><pre class="cmd">docker build -t so-grupo08:1.0 .
+date; docker images</pre><figure class="shot"><a href="Captura%20de%20pantalla%20(137).png"><img src="Captura%20de%20pantalla%20(137).png" alt="Construcción y listado de la imagen Docker"></a><figcaption>137 · Construcción y listado de imágenes Docker.</figcaption></figure><p><a href="Dockerfile">Consultar Dockerfile</a> · <a href="README.md">Consultar README</a></p></section>
+
+<section class="card" id="contenedor"><span class="status partial">Parcial · faltan dos demostraciones con evidencia</span><h2>02 · Ciclo de vida del contenedor</h2><p>Se creó el contenedor interactivo <code>contenedor08</code> con el usuario predeterminado <code>estudiante</code>. Se comprobó su identidad, se consultó su estado, sus registros y su configuración, y se detuvo.</p>
+<pre class="cmd">docker run -it --name contenedor08 so-grupo08:1.0
+date; whoami; id
+# Desconectar sin detener: Ctrl+P y después Ctrl+Q
+date; docker ps
+docker logs contenedor08
+docker inspect contenedor08
+docker stop contenedor08</pre>
+<div class="shots">
+<figure class="shot"><a href="Captura%20de%20pantalla%20(138).png"><img src="Captura%20de%20pantalla%20(138).png" alt="Usuario estudiante dentro del contenedor"></a><figcaption>138 · Usuario y grupos dentro del contenedor.</figcaption></figure>
+<figure class="shot"><a href="Captura%20de%20pantalla%20(139).png"><img src="Captura%20de%20pantalla%20(139).png" alt="Listado de contenedores Docker"></a><figcaption>139 · Estado de los contenedores con docker ps.</figcaption></figure>
+<figure class="shot"><a href="Captura%20de%20pantalla%20(140).png"><img src="Captura%20de%20pantalla%20(140).png" alt="Logs e inspección del contenedor"></a><figcaption>140 · Registros e inspección del contenedor.</figcaption></figure>
+<figure class="shot"><a href="Captura%20de%20pantalla%20(141).png"><img src="Captura%20de%20pantalla%20(141).png" alt="Detención del contenedor"></a><figcaption>141 · Detención del contenedor.</figcaption></figure>
+</div>
+<p>Después se eliminó el contenedor con <code>docker rm contenedor08</code>. También se quitó la etiqueta local <code>so-grupo08:1.0</code> y se ejecutó nuevamente el pull desde Docker Hub; ambas operaciones se confirmaron en la terminal el 21 de diciembre de 2026.</p>
+<pre class="cmd">docker rm contenedor08
+docker rmi so-grupo08:1.0
+docker pull tonoto2077/so-grupo08:1.0</pre>
+<p class="muted">La evidencia visual de estos tres comandos debe añadirse cuando se capture la terminal con el prompt y la fecha. La demostración específica de <code>docker exec</code> todavía está pendiente.</p></section>
+
+<section class="card" id="hub"><span class="status">Publicado · pull verificado</span><h2>03 · Docker Hub</h2><p>La imagen se etiquetó y publicó en el repositorio público del grupo. Posteriormente se comprobó su descarga desde el registro remoto.</p>
+<pre class="cmd">docker tag so-grupo08:1.0 tonoto2077/so-grupo08:1.0
+docker push tonoto2077/so-grupo08:1.0
+docker rmi so-grupo08:1.0
+docker pull tonoto2077/so-grupo08:1.0</pre>
+<p><a href="https://hub.docker.com/r/tonoto2077/so-grupo08" target="_blank" rel="noopener">Abrir imagen pública en Docker Hub ↗</a></p>
+<figure class="shot"><a href="Captura%20de%20pantalla%20(142).png"><img src="Captura%20de%20pantalla%20(142).png" alt="Publicación de la imagen en Docker Hub"></a><figcaption>142 · Publicación y comprobación de la imagen en Docker Hub.</figcaption></figure>
+<p>El pull ejecutado nuevamente el 21 de diciembre respondió <code>Image is up to date</code> y devolvió el digest SHA-256 <code>561acfc07b24554b5681af56a633b994f43d62b0e2b6fd80206de691e1af3963</code>.</p>
+<p><a href="README.md">README de la imagen</a>: identifica el Grupo 08, Debian 12 Bookworm, las herramientas instaladas, el usuario predeterminado y el comando <code>docker run</code>.</p></section>
+
+<section class="card" id="kubernetes"><span class="status partial">Parcial · falta completar dos pruebas</span><h2>04 · Kubernetes con Minikube</h2><p>Se instaló Minikube en AlmaLinux y se inició el clúster usando Docker como controlador y el usuario normal <code>abraham</code>. Se verificó el nodo <code>minikube</code> en estado <code>Ready</code>. El manifiesto YAML se encuentra en la raíz del repositorio y declara dos réplicas de la imagen pública con el comando <code>sleep infinity</code>.</p>
+<pre class="cmd">minikube start --driver=docker --cpus=2 --memory=2048
+minikube kubectl -- get nodes
+minikube kubectl -- apply -f deployment.yaml
+minikube kubectl -- get deployments
+minikube kubectl -- get pods -o wide</pre>
+<p>Durante la práctica se creó el Deployment con dos réplicas. Como el proceso predeterminado de la imagen termina, se ajustó temporalmente el comando del contenedor a <code>sleep 3600</code> para mantener los pods activos. Después se escaló el Deployment a cuatro réplicas.</p>
+<pre class="cmd">minikube kubectl -- create deployment so-grupo08 --image=tonoto2077/so-grupo08:1.0 --replicas=2
 minikube kubectl -- patch deployment so-grupo08 --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/command","value":["sleep","3600"]}]'
+minikube kubectl -- get pods
+minikube kubectl -- scale deployment so-grupo08 --replicas=4
 minikube kubectl -- get pods</pre>
-<p>Se escaló el Deployment de dos a cuatro réplicas para demostrar la capacidad de escalado de Kubernetes.</p>
-<pre>minikube kubectl -- scale deployment so-grupo08 --replicas=4
-minikube kubectl -- get pods</pre>
-<figure><a href="Captura%20de%20pantalla%20(144).png"><img src="Captura%20de%20pantalla%20(144).png" alt="Evidencia de Kubernetes y escalado del Deployment"></a><figcaption>Captura de evidencia del trabajo con Kubernetes y Minikube.</figcaption></figure>
-<p>Al finalizar la práctica, el clúster puede detenerse para liberar recursos del equipo sin eliminar su configuración: <code>minikube stop</code>.</p>
-</body></html>
+<figure class="shot"><a href="Captura%20de%20pantalla%20(144).png"><img src="Captura%20de%20pantalla%20(144).png" alt="Evidencia de Kubernetes y escalado del Deployment"></a><figcaption>144 · Evidencia de Kubernetes y escalado a cuatro réplicas.</figcaption></figure>
+<p><a href="deployment.yaml">Consultar deployment.yaml</a></p>
+<div class="note">Pendiente de ejecutar y evidenciar dentro de un pod: <code>git --version</code> y <code>whoami</code> con <code>kubectl exec</code>. También falta eliminar un pod y mostrar que el controlador ReplicaSet, creado por el Deployment, genera uno nuevo para mantener el número deseado de réplicas. No se ha repetido el arranque porque el equipo se congeló durante pruebas anteriores.</div>
+<p>El clúster se detuvo al terminar la sesión para liberar memoria: <code>minikube stop</code>. Esto no elimina el clúster ni su configuración.</p></section>
+
+<section class="card" id="entrega"><h2>05 · Control de entrega del Sprint 3</h2><ul class="checklist">
+<li><strong>Dockerfile:</strong> publicado en el repositorio y construcción documentada.</li>
+<li><strong>Contenedor:</strong> run, ps, logs, inspect, stop y rm realizados; falta la demostración de exec y la captura de rm.</li>
+<li><strong>Docker Hub:</strong> imagen pública, push y pull verificados; falta incorporar captura reciente de rmi y pull.</li>
+<li><strong>Kubernetes:</strong> Minikube, Deployment, dos réplicas y escalado a cuatro realizados; faltan exec dentro del pod y eliminación/recreación de un pod.</li>
+<li><strong>codigo_sprint3.txt:</strong> falta crearlo en el home del usuario principal de las dos VMs con el código oficial publicado por el docente. No se debe inventar ese código.</li>
+<li><strong>Video:</strong> falta publicar e insertar el video de máximo 5 minutos, continuo, mostrando la cara, diciendo el nombre y explicando el trabajo realizado.</li>
+<li><strong>Commits:</strong> el historial contiene varios commits del Sprint 3; se debe verificar que al menos dos sean propios y estén dentro del periodo del sprint.</li>
+</ul><p>El sitio completo también debe incluir portada, integrantes y responsabilidades, distribuciones y versiones, cuadro comparativo del instalador de mínimo seis filas, conclusiones individuales y declaración de uso de IA. Estos elementos deben revisarse en la portada general del proyecto.</p></section>
+</main></div>
+<footer>Proyecto Final de Sistemas Operativos · Grupo 08 · Universidad del Valle · 2026-2</footer>
+</div></body></html>
