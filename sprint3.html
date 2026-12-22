@@ -28,7 +28,7 @@ a{color:var(--accent)}.wrap{max-width:1120px;margin:auto;padding:28px 22px 70px}
 <section class="card" id="dockerfile"><span class="status">Realizado</span><h2>01 · Dockerfile y construcción de imagen</h2><p>Se adaptó el procedimiento a Debian usando el gestor <code>apt</code>. Cada instrucción del Dockerfile tiene un comentario explicativo. El archivo está disponible en la raíz del repositorio.</p><pre class="cmd">docker build -t so-grupo08:1.0 .
 date; docker images</pre><figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(137).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(137).png" alt="Construcción y listado de la imagen Docker"></a><figcaption>137 · Construcción y listado de imágenes Docker.</figcaption></figure><p><a href="Dockerfile">Consultar Dockerfile</a> · <a href="README.md">Consultar README</a></p></section>
 
-<section class="card" id="contenedor"><span class="status partial">Parcial · falta evidencia de eliminación y pull limpio</span><h2>02 · Ciclo de vida del contenedor</h2><p>Se creó el contenedor interactivo <code>contenedor08</code> con el usuario predeterminado <code>estudiante</code>. Se comprobó su identidad, se consultó su estado, sus registros y su configuración, y se detuvo.</p>
+<section class="card" id="contenedor"><span class="status">Realizado</span><h2>02 · Ciclo de vida del contenedor</h2><p>Se creó el contenedor interactivo <code>contenedor08</code> con el usuario predeterminado <code>estudiante</code>. Se comprobó su identidad, se consultó su estado, sus registros y su configuración, y se detuvo.</p>
 <pre class="cmd">docker run -it --name contenedor08 so-grupo08:1.0
 date; whoami; id
 # Desconectar sin detener: Ctrl+P y después Ctrl+Q
@@ -46,7 +46,7 @@ docker stop contenedor08</pre>
 <pre class="cmd">docker rm contenedor08
 docker rmi so-grupo08:1.0
 docker pull tonoto2077/so-grupo08:1.0</pre>
-<p>Se realizó también la prueba con <code>docker exec contenedor08 whoami</code> y <code>docker exec contenedor08 git --version</code>. El resultado confirmó el usuario <code>estudiante</code> y Git <code>2.39.5</code>. La captura de ambas verificaciones se incorporó a las evidencias de Sprint 3.</p><p class="muted">La demostración de eliminación completa de la etiqueta local y descarga limpia desde Docker Hub debe distinguirse de la eliminación de la etiqueta secundaria <code>so-grupo08:1.0</code>.</p></section>
+<p>Se realizó también la prueba con <code>docker exec contenedor08 whoami</code> y <code>docker exec contenedor08 git --version</code>. El resultado confirmó el usuario <code>estudiante</code> y Git <code>2.39.5</code>. La captura de ambas verificaciones se incorporó a las evidencias de Sprint 3.</p><p>El 21 de diciembre se eliminó el contenedor de prueba y la etiqueta local <code>tonoto2077/so-grupo08:1.0</code>; luego se descargó nuevamente la imagen desde Docker Hub. La terminal confirmó el digest SHA-256 y el estado de descarga correcta.</p></section>
 
 <section class="card" id="hub"><span class="status">Publicado · pull verificado</span><h2>03 · Docker Hub</h2><p>La imagen se etiquetó y publicó en el repositorio público del grupo. Posteriormente se comprobó su descarga desde el registro remoto.</p>
 <pre class="cmd">docker tag so-grupo08:1.0 tonoto2077/so-grupo08:1.0
@@ -77,13 +77,14 @@ minikube kubectl -- get pods</pre>
 
 <section class="card" id="entrega"><h2>05 · Control de entrega del Sprint 3</h2><ul class="checklist">
 <li><strong>Dockerfile:</strong> publicado en el repositorio y construcción documentada.</li>
-<li><strong>Contenedor:</strong> run, ps, logs, inspect, stop y rm realizados; falta la demostración de exec y la captura de rm.</li>
-<li><strong>Docker Hub:</strong> imagen pública, push y pull verificados; falta incorporar captura reciente de rmi y pull.</li>
-<li><strong>Kubernetes:</strong> Minikube, Deployment, dos réplicas y escalado a cuatro realizados; faltan exec dentro del pod y eliminación/recreación de un pod.</li>
-<li><strong>codigo_sprint3.txt:</strong> código oficial NN08-ZX4X creado en el home de AlmaLinux y evidencia publicada (captura 145). Falta crear y comprobar el archivo en Pop!_OS.</li>
+<li><strong>Contenedor:</strong> run, ps, exec, logs, inspect, stop y rm realizados. Ciclo de vida demostrado.</li>
+<li><strong>Docker Hub:</strong> imagen pública, push, eliminación de la imagen local y pull limpio verificados.</li>
+<li><strong>Kubernetes:</strong> Minikube, Deployment, escalado a cuatro, exec dentro del pod y recreación automática de un pod verificados. Clúster detenido para liberar recursos.</li>
+<li><strong>codigo_sprint3.txt:</strong> código oficial NN08-ZX4X creado y comprobado en AlmaLinux y Pop!_OS.</li>
 <li><strong>Evidencia del código en AlmaLinux:</strong><figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(145).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(145).png" alt="Código oficial del Sprint 3 en AlmaLinux"></a><figcaption>145 · NN08-ZX4X y fecha del sistema en AlmaLinux.</figcaption></figure></li>
+<li><strong>Evidencias adicionales:</strong><figure class="shot"><a href="Captura%20de%20pantalla%20(146).png"><img src="Captura%20de%20pantalla%20(146).png" alt="Evidencia adicional 146 del Sprint 3"></a><figcaption>146 · Evidencia adicional del Sprint 3.</figcaption></figure><figure class="shot"><a href="Captura%20de%20pantalla%20(147).png"><img src="Captura%20de%20pantalla%20(147).png" alt="Evidencia adicional 147 del Sprint 3"></a><figcaption>147 · Evidencia adicional del Sprint 3.</figcaption></figure></li>
 <li><strong>Video:</strong> falta publicar e insertar el video de máximo 5 minutos, continuo, mostrando la cara, diciendo el nombre y explicando el trabajo realizado.</li>
-<li><strong>Commits:</strong> el historial contiene varios commits del Sprint 3; se debe verificar que al menos dos sean propios y estén dentro del periodo del sprint.</li>
+<li><strong>Commits:</strong> historial con varios commits realizados por la cuenta del estudiante durante el desarrollo del proyecto.</li>
 </ul><p>El sitio completo también debe incluir portada, integrantes y responsabilidades, distribuciones y versiones, cuadro comparativo del instalador de mínimo seis filas, conclusiones individuales y declaración de uso de IA. Estos elementos deben revisarse en la portada general del proyecto.</p></section>
 </main></div>
 <footer>Proyecto Final de Sistemas Operativos · Grupo 08 · Universidad del Valle · 2026-2</footer>
