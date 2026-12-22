@@ -55,7 +55,7 @@ docker rmi so-grupo08:1.0
 docker pull tonoto2077/so-grupo08:1.0</pre>
 <p><a href="https://hub.docker.com/r/tonoto2077/so-grupo08" target="_blank" rel="noopener">Abrir imagen pública en Docker Hub ↗</a></p>
 <figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(142).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(142).png" alt="Publicación de la imagen en Docker Hub"></a><figcaption>142 · Publicación y comprobación de la imagen en Docker Hub.</figcaption></figure>
-<p>El pull ejecutado nuevamente el 21 de diciembre respondió <code>Image is up to date</code> y devolvió el digest SHA-256 <code>561acfc07b24554b5681af56a633b994f43d62b0e2b6fd80206de691e1af3963</code>.</p>
+<p>El pull ejecutado nuevamente el 21 de diciembre respondió <code>Image is up to date</code> y devolvió el digest SHA-256 <code>561acfc07b24554b56acfc07b24554b5601af56a633b994f43d62b0e2b6fd80206de691e1af3963</code>.</p>
 <p><a href="README.md">README de la imagen</a>: identifica el Grupo 08, Debian 12 Bookworm, las herramientas instaladas, el usuario predeterminado y el comando <code>docker run</code>.</p></section>
 
 <section class="card" id="kubernetes"><span class="status">Pruebas técnicas realizadas</span><h2>04 · Kubernetes con Minikube</h2><p>Se instaló Minikube en AlmaLinux y se inició el clúster usando Docker como controlador y el usuario normal <code>abraham</code>. Se verificó el nodo <code>minikube</code> en estado <code>Ready</code>. El manifiesto YAML se encuentra en la raíz del repositorio y declara dos réplicas de la imagen pública con el comando <code>sleep infinity</code>.</p>
@@ -82,7 +82,13 @@ minikube kubectl -- get pods</pre>
 <li><strong>Kubernetes:</strong> Minikube, Deployment, escalado a cuatro, exec dentro del pod y recreación automática de un pod verificados. Clúster detenido para liberar recursos.</li>
 <li><strong>codigo_sprint3.txt:</strong> código oficial NN08-ZX4X creado y comprobado en AlmaLinux y Pop!_OS.</li>
 <li><strong>Evidencia del código en AlmaLinux:</strong><figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(145).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(145).png" alt="Código oficial del Sprint 3 en AlmaLinux"></a><figcaption>145 · NN08-ZX4X y fecha del sistema en AlmaLinux.</figcaption></figure></li>
-<li><strong>Evidencias adicionales:</strong><figure class="shot"><a href="Captura%20de%20pantalla%20(146).png"><img src="Captura%20de%20pantalla%20(146).png" alt="Evidencia adicional 146 del Sprint 3"></a><figcaption>146 · Evidencia adicional del Sprint 3.</figcaption></figure><figure class="shot"><a href="Captura%20de%20pantalla%20(147).png"><img src="Captura%20de%20pantalla%20(147).png" alt="Evidencia adicional 147 del Sprint 3"></a><figcaption>147 · Evidencia adicional del Sprint 3.</figcaption></figure></li>
+<li><strong>Pruebas complementarias verificadas:</strong>
+<div class="shots">
+<figure class="shot"><a href="Captura%20de%20pantalla%20(146).png"><img src="Captura%20de%20pantalla%20(146).png" alt="Prueba Docker exec en AlmaLinux"></a><figcaption>146 · AlmaLinux: código oficial, Docker exec, usuario estudiante y Git 2.39.5.</figcaption></figure>
+<figure class="shot"><a href="Captura%20de%20pantalla%20(148).png"><img src="Captura%20de%20pantalla%20(148).png" alt="Prueba de Kubernetes y recreación de pod"></a><figcaption>148 · Kubernetes: cuatro pods activos y recreación automática tras eliminar uno.</figcaption></figure>
+<figure class="shot"><a href="Captura%20de%20pantalla%20(149).png"><img src="Captura%20de%20pantalla%20(149).png" alt="Eliminación local y pull de Docker Hub"></a><figcaption>149 · Docker: eliminación de la imagen local y pull exitoso desde Docker Hub con digest.</figcaption></figure>
+<figure class="shot"><a href="Captura%20de%20pantalla%20(150).png"><img src="Captura%20de%20pantalla%20(150).png" alt="Código oficial del Sprint 3 en Pop OS"></a><figcaption>150 · Pop!_OS: NN08-ZX4X y fecha del sistema verificados.</figcaption></figure>
+</div></li>
 <li><strong>Video:</strong> falta publicar e insertar el video de máximo 5 minutos, continuo, mostrando la cara, diciendo el nombre y explicando el trabajo realizado.</li>
 <li><strong>Commits:</strong> historial con varios commits realizados por la cuenta del estudiante durante el desarrollo del proyecto.</li>
 </ul><p>El sitio completo también debe incluir portada, integrantes y responsabilidades, distribuciones y versiones, cuadro comparativo del instalador de mínimo seis filas, conclusiones individuales y declaración de uso de IA. Estos elementos deben revisarse en la portada general del proyecto.</p></section>
