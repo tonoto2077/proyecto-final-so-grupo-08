@@ -26,7 +26,7 @@ a{color:var(--accent)}.wrap{max-width:1120px;margin:auto;padding:28px 22px 70px}
 <section class="card" id="resumen"><h2>Resumen y estado de la práctica</h2><p>Se construyó la imagen <code>so-grupo08:1.0</code> desde la imagen base asignada al grupo, <code>debian:bookworm-slim</code>. Se instalaron Git, curl, Nano y GCC con <code>apt</code>, y se creó el usuario normal <code>estudiante</code>. La imagen se publicó en Docker Hub como <code>tonoto2077/so-grupo08:1.0</code>.</p><p>En Kubernetes se instaló Minikube, se inició el clúster con Docker como controlador, se creó un Deployment de dos réplicas y se escaló a cuatro. El clúster está detenido actualmente para liberar recursos del computador.</p><div class="note">Esta página distingue las pruebas realizadas de las demostraciones que todavía faltan. No se marcan como completados los comandos o evidencias que aún no se han ejecutado o capturado.</div></section>
 
 <section class="card" id="dockerfile"><span class="status">Realizado</span><h2>01 · Dockerfile y construcción de imagen</h2><p>Se adaptó el procedimiento a Debian usando el gestor <code>apt</code>. Cada instrucción del Dockerfile tiene un comentario explicativo. El archivo está disponible en la raíz del repositorio.</p><pre class="cmd">docker build -t so-grupo08:1.0 .
-date; docker images</pre><figure class="shot"><a href="Captura%20de%20pantalla%20(137).png"><img src="Captura%20de%20pantalla%20(137).png" alt="Construcción y listado de la imagen Docker"></a><figcaption>137 · Construcción y listado de imágenes Docker.</figcaption></figure><p><a href="Dockerfile">Consultar Dockerfile</a> · <a href="README.md">Consultar README</a></p></section>
+date; docker images</pre><figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(137).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(137).png" alt="Construcción y listado de la imagen Docker"></a><figcaption>137 · Construcción y listado de imágenes Docker.</figcaption></figure><p><a href="Dockerfile">Consultar Dockerfile</a> · <a href="README.md">Consultar README</a></p></section>
 
 <section class="card" id="contenedor"><span class="status partial">Parcial · faltan dos demostraciones con evidencia</span><h2>02 · Ciclo de vida del contenedor</h2><p>Se creó el contenedor interactivo <code>contenedor08</code> con el usuario predeterminado <code>estudiante</code>. Se comprobó su identidad, se consultó su estado, sus registros y su configuración, y se detuvo.</p>
 <pre class="cmd">docker run -it --name contenedor08 so-grupo08:1.0
@@ -37,10 +37,10 @@ docker logs contenedor08
 docker inspect contenedor08
 docker stop contenedor08</pre>
 <div class="shots">
-<figure class="shot"><a href="Captura%20de%20pantalla%20(138).png"><img src="Captura%20de%20pantalla%20(138).png" alt="Usuario estudiante dentro del contenedor"></a><figcaption>138 · Usuario y grupos dentro del contenedor.</figcaption></figure>
-<figure class="shot"><a href="Captura%20de%20pantalla%20(139).png"><img src="Captura%20de%20pantalla%20(139).png" alt="Listado de contenedores Docker"></a><figcaption>139 · Estado de los contenedores con docker ps.</figcaption></figure>
-<figure class="shot"><a href="Captura%20de%20pantalla%20(140).png"><img src="Captura%20de%20pantalla%20(140).png" alt="Logs e inspección del contenedor"></a><figcaption>140 · Registros e inspección del contenedor.</figcaption></figure>
-<figure class="shot"><a href="Captura%20de%20pantalla%20(141).png"><img src="Captura%20de%20pantalla%20(141).png" alt="Detención del contenedor"></a><figcaption>141 · Detención del contenedor.</figcaption></figure>
+<figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(138).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(138).png" alt="Usuario estudiante dentro del contenedor"></a><figcaption>138 · Usuario y grupos dentro del contenedor.</figcaption></figure>
+<figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(139).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(139).png" alt="Listado de contenedores Docker"></a><figcaption>139 · Estado de los contenedores con docker ps.</figcaption></figure>
+<figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(140).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(140).png" alt="Logs e inspección del contenedor"></a><figcaption>140 · Registros e inspección del contenedor.</figcaption></figure>
+<figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(141).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(141).png" alt="Detención del contenedor"></a><figcaption>141 · Detención del contenedor.</figcaption></figure>
 </div>
 <p>Después se eliminó el contenedor con <code>docker rm contenedor08</code>. También se quitó la etiqueta local <code>so-grupo08:1.0</code> y se ejecutó nuevamente el pull desde Docker Hub; ambas operaciones se confirmaron en la terminal el 21 de diciembre de 2026.</p>
 <pre class="cmd">docker rm contenedor08
@@ -54,7 +54,7 @@ docker push tonoto2077/so-grupo08:1.0
 docker rmi so-grupo08:1.0
 docker pull tonoto2077/so-grupo08:1.0</pre>
 <p><a href="https://hub.docker.com/r/tonoto2077/so-grupo08" target="_blank" rel="noopener">Abrir imagen pública en Docker Hub ↗</a></p>
-<figure class="shot"><a href="Captura%20de%20pantalla%20(142).png"><img src="Captura%20de%20pantalla%20(142).png" alt="Publicación de la imagen en Docker Hub"></a><figcaption>142 · Publicación y comprobación de la imagen en Docker Hub.</figcaption></figure>
+<figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(142).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(142).png" alt="Publicación de la imagen en Docker Hub"></a><figcaption>142 · Publicación y comprobación de la imagen en Docker Hub.</figcaption></figure>
 <p>El pull ejecutado nuevamente el 21 de diciembre respondió <code>Image is up to date</code> y devolvió el digest SHA-256 <code>561acfc07b24554b5681af56a633b994f43d62b0e2b6fd80206de691e1af3963</code>.</p>
 <p><a href="README.md">README de la imagen</a>: identifica el Grupo 08, Debian 12 Bookworm, las herramientas instaladas, el usuario predeterminado y el comando <code>docker run</code>.</p></section>
 
@@ -70,7 +70,7 @@ minikube kubectl -- patch deployment so-grupo08 --type=json -p='[{"op":"add","pa
 minikube kubectl -- get pods
 minikube kubectl -- scale deployment so-grupo08 --replicas=4
 minikube kubectl -- get pods</pre>
-<figure class="shot"><a href="Captura%20de%20pantalla%20(144).png"><img src="Captura%20de%20pantalla%20(144).png" alt="Evidencia de Kubernetes y escalado del Deployment"></a><figcaption>144 · Evidencia de Kubernetes y escalado a cuatro réplicas.</figcaption></figure>
+<figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(144).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(144).png" alt="Evidencia de Kubernetes y escalado del Deployment"></a><figcaption>144 · Evidencia de Kubernetes y escalado a cuatro réplicas.</figcaption></figure>
 <p><a href="deployment.yaml">Consultar deployment.yaml</a></p>
 <div class="note">Pendiente de ejecutar y evidenciar dentro de un pod: <code>git --version</code> y <code>whoami</code> con <code>kubectl exec</code>. También falta eliminar un pod y mostrar que el controlador ReplicaSet, creado por el Deployment, genera uno nuevo para mantener el número deseado de réplicas. No se ha repetido el arranque porque el equipo se congeló durante pruebas anteriores.</div>
 <p>El clúster se detuvo al terminar la sesión para liberar memoria: <code>minikube stop</code>. Esto no elimina el clúster ni su configuración.</p></section>
@@ -80,7 +80,8 @@ minikube kubectl -- get pods</pre>
 <li><strong>Contenedor:</strong> run, ps, logs, inspect, stop y rm realizados; falta la demostración de exec y la captura de rm.</li>
 <li><strong>Docker Hub:</strong> imagen pública, push y pull verificados; falta incorporar captura reciente de rmi y pull.</li>
 <li><strong>Kubernetes:</strong> Minikube, Deployment, dos réplicas y escalado a cuatro realizados; faltan exec dentro del pod y eliminación/recreación de un pod.</li>
-<li><strong>codigo_sprint3.txt:</strong> falta crearlo en el home del usuario principal de las dos VMs con el código oficial publicado por el docente. No se debe inventar ese código.</li>
+<li><strong>codigo_sprint3.txt:</strong> código oficial NN08-ZX4X creado en el home de AlmaLinux y evidencia publicada (captura 145). Falta crear y comprobar el archivo en Pop!_OS.</li>
+<li><strong>Evidencia del código en AlmaLinux:</strong><figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(145).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(145).png" alt="Código oficial del Sprint 3 en AlmaLinux"></a><figcaption>145 · NN08-ZX4X y fecha del sistema en AlmaLinux.</figcaption></figure></li>
 <li><strong>Video:</strong> falta publicar e insertar el video de máximo 5 minutos, continuo, mostrando la cara, diciendo el nombre y explicando el trabajo realizado.</li>
 <li><strong>Commits:</strong> el historial contiene varios commits del Sprint 3; se debe verificar que al menos dos sean propios y estén dentro del periodo del sprint.</li>
 </ul><p>El sitio completo también debe incluir portada, integrantes y responsabilidades, distribuciones y versiones, cuadro comparativo del instalador de mínimo seis filas, conclusiones individuales y declaración de uso de IA. Estos elementos deben revisarse en la portada general del proyecto.</p></section>
