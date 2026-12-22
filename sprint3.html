@@ -6,7 +6,7 @@
 <pre>docker build -t so-grupo08:1.0 .
 date; docker images</pre>
 <figure><a href="Captura%20de%20pantalla%20(137).png"><img src="Captura%20de%20pantalla%20(137).png" alt="Evidencia de imagen Docker"></a><figcaption>Listado de imágenes Docker.</figcaption></figure>
-<p><a href="Dockerfile">Consultar Dockerfile</a></p>
+<p><a href="Dockerfile">Consultar Dockerfile</a> · <a href="README.md">README de la imagen Docker</a></p>
 <h2>2. Contenedor</h2><p>Se inició un contenedor interactivo con el usuario estudiante definido en la imagen. Se comprobó su identidad con whoami e id.</p><pre>docker run -it --name contenedor08 so-grupo08:1.0
 date; whoami; id</pre><figure><a href="Captura%20de%20pantalla%20(138).png"><img src="Captura%20de%20pantalla%20(138).png" alt="Comprobación del usuario del contenedor"></a><figcaption>Identidad del usuario dentro del contenedor.</figcaption></figure>
 <p>Se desconectó la terminal interactiva sin detener el contenedor mediante Ctrl+P, Ctrl+Q. Se consultó su estado desde AlmaLinux.</p><pre>date; docker ps</pre><figure><a href="Captura%20de%20pantalla%20(139).png"><img src="Captura%20de%20pantalla%20(139).png" alt="Listado de contenedores activos"></a><figcaption>Comprobación de contenedores activos.</figcaption></figure>
@@ -17,7 +17,7 @@ docker inspect contenedor08</pre><figure><a href="Captura%20de%20pantalla%20(140
 docker push tonoto2077/so-grupo08:1.0
 docker pull tonoto2077/so-grupo08:1.0</pre><p>Resultado de la descarga: imagen actualizada y digest SHA-256 confirmado.</p><figure><a href="Captura%20de%20pantalla%20(142).png"><img src="Captura%20de%20pantalla%20(142).png" alt="Publicación y descarga de imagen en Docker Hub"></a><figcaption>Publicación y comprobación de la imagen en Docker Hub.</figcaption></figure>
 
-<h2>4. Kubernetes con Minikube</h2>
+<h2>4. Kubernetes con Minikube</h2><p>El manifiesto de Kubernetes está disponible en el repositorio: <a href="deployment.yaml">deployment.yaml</a>. Define un Deployment con dos réplicas de la imagen pública del grupo.</p>
 <p>Se instaló Minikube en AlmaLinux y se inició un clúster local utilizando Docker como controlador. Se verificó que el nodo minikube estuviera en estado Ready.</p>
 <pre>minikube start --driver=docker --cpus=2 --memory=2048
 minikube kubectl -- get nodes</pre>
