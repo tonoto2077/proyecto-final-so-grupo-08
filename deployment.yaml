@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: so-grupo08
+  labels:
+    app: so-grupo08
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: so-grupo08
+  template:
+    metadata:
+      labels:
+        app: so-grupo08
+    spec:
+      containers:
+        - name: so-grupo08
+          image: tonoto2077/so-grupo08:1.0
+          command: ["sleep", "infinity"]
