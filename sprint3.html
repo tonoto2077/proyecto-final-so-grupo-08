@@ -13,6 +13,9 @@ date; whoami; id</pre><figure><a href="Captura%20de%20pantalla%20(138).png"><img
 <p>Se consultaron los registros y la configuración del contenedor.</p><pre>docker logs contenedor08
 docker inspect contenedor08</pre><figure><a href="Captura%20de%20pantalla%20(140).png"><img src="Captura%20de%20pantalla%20(140).png" alt="Inspección del contenedor"></a><figcaption>Inspección del contenedor.</figcaption></figure>
 <p>Se detuvo el contenedor para comprobar su ciclo de vida.</p><pre>docker stop contenedor08</pre><figure><a href="../Captura%20de%20pantalla%20(141).png"><img src="../Captura%20de%20pantalla%20(141).png" alt="Detención del contenedor Docker"></a><figcaption>Detención del contenedor contenedor08.</figcaption></figure>
-<h2>3. Docker Hub</h2><p>Pendiente de documentar.</p>
+<h2>3. Docker Hub</h2><p>Se publicó la imagen en Docker Hub y se verificó su descarga desde el registro remoto.</p><pre>docker tag so-grupo08:1.0 tonoto2077/so-grupo08:1.0
+docker push tonoto2077/so-grupo08:1.0
+docker pull tonoto2077/so-grupo08:1.0</pre><p>Resultado de la descarga: imagen actualizada y digest SHA-256 confirmado.</p><figure><a href="Captura%20de%20pantalla%20(142).png"><img src="Captura%20de%20pantalla%20(142).png" alt="Publicación y descarga de imagen en Docker Hub"></a><figcaption>Publicación y comprobación de la imagen en Docker Hub.</figcaption></figure>
+
 <h2>4. Kubernetes</h2><p>Pendiente de documentar.</p>
 </body></html>
