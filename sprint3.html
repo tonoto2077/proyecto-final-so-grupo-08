@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sprint 3 | Grupo 08</title><style>body{font:16px/1.6 system-ui;max-width:900px;margin:2rem auto;padding:0 1rem;color:#202938}img{max-width:100%}pre{background:#eee;padding:1rem;overflow:auto}a{color:#1759a4}</style></head><body>
+<nav><a href="index.html">Sprint 1 / Inicio</a> · <a href="sprint2.html">Sprint 2</a></nav>
+<h1>Sprint 3: Docker y Kubernetes</h1><p>Grupo 08 · AlmaLinux 10.3 · Debian como imagen base.</p>
+<h2>1. Construcción de la imagen</h2><p>Procedimiento adaptado: se utilizó el gestor apt de Debian dentro del Dockerfile para instalar Git, curl, Nano y GCC, y se creó el usuario sin privilegios estudiante. El archivo está en la raíz del repositorio.</p>
+<pre>docker build -t so-grupo08:1.0 .
+date; docker images</pre>
+<figure><a href="Captura%20de%20pantalla%20(137).png"><img src="Captura%20de%20pantalla%20(137).png" alt="Evidencia de imagen Docker"></a><figcaption>Listado de imágenes Docker.</figcaption></figure>
+<p><a href="Dockerfile">Consultar Dockerfile</a></p>
+<h2>2. Contenedor</h2><p>Pendiente de documentar.</p>
+<h2>3. Docker Hub</h2><p>Pendiente de documentar.</p>
+<h2>4. Kubernetes</h2><p>Pendiente de documentar.</p>
+</body></html>
