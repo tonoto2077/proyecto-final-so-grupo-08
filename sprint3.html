@@ -28,7 +28,7 @@ a{color:var(--accent)}.wrap{max-width:1120px;margin:auto;padding:28px 22px 70px}
 <section class="card" id="dockerfile"><span class="status">Realizado</span><h2>01 · Dockerfile y construcción de imagen</h2><p>Se adaptó el procedimiento a Debian usando el gestor <code>apt</code>. Cada instrucción del Dockerfile tiene un comentario explicativo. El archivo está disponible en la raíz del repositorio.</p><pre class="cmd">docker build -t so-grupo08:1.0 .
 date; docker images</pre><figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(137).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(137).png" alt="Construcción y listado de la imagen Docker"></a><figcaption>137 · Construcción y listado de imágenes Docker.</figcaption></figure><p><a href="Dockerfile">Consultar Dockerfile</a> · <a href="README.md">Consultar README</a></p></section>
 
-<section class="card" id="contenedor"><span class="status partial">Parcial · faltan dos demostraciones con evidencia</span><h2>02 · Ciclo de vida del contenedor</h2><p>Se creó el contenedor interactivo <code>contenedor08</code> con el usuario predeterminado <code>estudiante</code>. Se comprobó su identidad, se consultó su estado, sus registros y su configuración, y se detuvo.</p>
+<section class="card" id="contenedor"><span class="status partial">Parcial · falta evidencia de eliminación y pull limpio</span><h2>02 · Ciclo de vida del contenedor</h2><p>Se creó el contenedor interactivo <code>contenedor08</code> con el usuario predeterminado <code>estudiante</code>. Se comprobó su identidad, se consultó su estado, sus registros y su configuración, y se detuvo.</p>
 <pre class="cmd">docker run -it --name contenedor08 so-grupo08:1.0
 date; whoami; id
 # Desconectar sin detener: Ctrl+P y después Ctrl+Q
@@ -46,7 +46,7 @@ docker stop contenedor08</pre>
 <pre class="cmd">docker rm contenedor08
 docker rmi so-grupo08:1.0
 docker pull tonoto2077/so-grupo08:1.0</pre>
-<p class="muted">La evidencia visual de estos tres comandos debe añadirse cuando se capture la terminal con el prompt y la fecha. La demostración específica de <code>docker exec</code> todavía está pendiente.</p></section>
+<p>Se realizó también la prueba con <code>docker exec contenedor08 whoami</code> y <code>docker exec contenedor08 git --version</code>. El resultado confirmó el usuario <code>estudiante</code> y Git <code>2.39.5</code>. La captura de ambas verificaciones se incorporó a las evidencias de Sprint 3.</p><p class="muted">La demostración de eliminación completa de la etiqueta local y descarga limpia desde Docker Hub debe distinguirse de la eliminación de la etiqueta secundaria <code>so-grupo08:1.0</code>.</p></section>
 
 <section class="card" id="hub"><span class="status">Publicado · pull verificado</span><h2>03 · Docker Hub</h2><p>La imagen se etiquetó y publicó en el repositorio público del grupo. Posteriormente se comprobó su descarga desde el registro remoto.</p>
 <pre class="cmd">docker tag so-grupo08:1.0 tonoto2077/so-grupo08:1.0
@@ -58,7 +58,7 @@ docker pull tonoto2077/so-grupo08:1.0</pre>
 <p>El pull ejecutado nuevamente el 21 de diciembre respondió <code>Image is up to date</code> y devolvió el digest SHA-256 <code>561acfc07b24554b5681af56a633b994f43d62b0e2b6fd80206de691e1af3963</code>.</p>
 <p><a href="README.md">README de la imagen</a>: identifica el Grupo 08, Debian 12 Bookworm, las herramientas instaladas, el usuario predeterminado y el comando <code>docker run</code>.</p></section>
 
-<section class="card" id="kubernetes"><span class="status partial">Parcial · falta completar dos pruebas</span><h2>04 · Kubernetes con Minikube</h2><p>Se instaló Minikube en AlmaLinux y se inició el clúster usando Docker como controlador y el usuario normal <code>abraham</code>. Se verificó el nodo <code>minikube</code> en estado <code>Ready</code>. El manifiesto YAML se encuentra en la raíz del repositorio y declara dos réplicas de la imagen pública con el comando <code>sleep infinity</code>.</p>
+<section class="card" id="kubernetes"><span class="status">Pruebas técnicas realizadas</span><h2>04 · Kubernetes con Minikube</h2><p>Se instaló Minikube en AlmaLinux y se inició el clúster usando Docker como controlador y el usuario normal <code>abraham</code>. Se verificó el nodo <code>minikube</code> en estado <code>Ready</code>. El manifiesto YAML se encuentra en la raíz del repositorio y declara dos réplicas de la imagen pública con el comando <code>sleep infinity</code>.</p>
 <pre class="cmd">minikube start --driver=docker --cpus=2 --memory=2048
 minikube kubectl -- get nodes
 minikube kubectl -- apply -f deployment.yaml
@@ -72,7 +72,7 @@ minikube kubectl -- scale deployment so-grupo08 --replicas=4
 minikube kubectl -- get pods</pre>
 <figure class="shot"><a href="evidencias/sprint3/Captura%20de%20pantalla%20(144).png"><img src="evidencias/sprint3/Captura%20de%20pantalla%20(144).png" alt="Evidencia de Kubernetes y escalado del Deployment"></a><figcaption>144 · Evidencia de Kubernetes y escalado a cuatro réplicas.</figcaption></figure>
 <p><a href="deployment.yaml">Consultar deployment.yaml</a></p>
-<div class="note">Pendiente de ejecutar y evidenciar dentro de un pod: <code>git --version</code> y <code>whoami</code> con <code>kubectl exec</code>. También falta eliminar un pod y mostrar que el controlador ReplicaSet, creado por el Deployment, genera uno nuevo para mantener el número deseado de réplicas. No se ha repetido el arranque porque el equipo se congeló durante pruebas anteriores.</div>
+<p>Se ingresó a un pod mediante <code>kubectl exec</code> y se comprobó <code>git --version</code> junto con <code>whoami</code>; el resultado mostró Git <code>2.39.5</code> y el usuario <code>estudiante</code>. Luego se eliminó un pod y se comprobó que el Deployment, mediante su ReplicaSet, creó automáticamente un reemplazo: el clúster volvió a mostrar cuatro pods en estado <code>Running</code>. Las capturas de ambas pruebas se incorporaron a las evidencias de Sprint 3.</p>
 <p>El clúster se detuvo al terminar la sesión para liberar memoria: <code>minikube stop</code>. Esto no elimina el clúster ni su configuración.</p></section>
 
 <section class="card" id="entrega"><h2>05 · Control de entrega del Sprint 3</h2><ul class="checklist">
