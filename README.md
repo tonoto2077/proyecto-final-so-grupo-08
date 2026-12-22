@@ -68,4 +68,4 @@ El manifiesto `deployment.yaml` define un Deployment de Kubernetes con dos répl
 
 ## Mantenimiento
 
-Las capturas se guardan dentro de `evidencias/sprintN/` y se enlazan desde la página del sprint correspondiente. Los scripts reutilizables se mantienen en `scripts/`; la planeación y ficha de versión, en `plan/`.
+Las capturas se guardan dentro de `evidencias/sprintN/` y se enlazan desde la página del sprint correspondiente. Los archivos intermedios se conservan en `evidencias/sprint3/revision/` y los recursos heredados sin clasificación están en `evidencias/recursos/`. Los scripts reutilizables se mantienen en `scripts/`; la planeación y ficha de versión, en `plan/`.
